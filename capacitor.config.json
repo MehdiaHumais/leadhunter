@@ -1,0 +1,6 @@
+{
+  "appId": "com.leadhunter.app",
+  "appName": "LeadHunter",
+  "webDir": "public",
+  "bundledWebRuntime": false
+}
