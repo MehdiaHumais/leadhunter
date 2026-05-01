@@ -1,0 +1,968 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeadHunter — Scraper Dashboard</title>
+<link rel="icon" type="image/x-icon" href="/vite.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="tailwind-config.js"></script>
+<link rel="stylesheet" href="styles.css?v=neo">
+<script src="/js/apk-bridge.js"></script>
+
+
+
+
+
+<!-- Mobile Overlay -->
+<div id="mobileOverlay" class="mobile-overlay"></div>
+
+<!-- Sidebar -->
+<aside id="mainSidebar" class="sidebar lg:translate-x-0">
+  <div class="sidebar-logo">
+    <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center shrink-0 shadow-lg">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 8v4l3 3" />
+      </svg>
+    </div>
+    <span>Lead<span class="text-blue-600">Hunter</span></span>
+  </div>
+  
+  <nav class="sidebar-nav">
+    <a href="/dashboard.html" id="navScraper" class="nav-item active">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      Scraper
+    </a>
+    <a href="/sender.html" id="navSender" class="nav-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="m22 2-7 20-4-9-9-4Z"></path>
+        <path d="M22 2 11 13"></path>
+      </svg>
+      Sender
+    </a>
+    <a href="/campaigns.html" class="nav-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+      </svg>
+      Campaigns
+    </a>
+    <a href="/checker.html" id="navChecker" style="display:none;" class="nav-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 12l2 2 4-4"></path>
+        <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"></path>
+        <path d="M3 12c1 0 3-1 3-3S4 6 3 6 0 7 0 9s2 3 3 3"></path>
+        <path d="M12 3c0 1-1 3-3 3S6 4 6 3s1-3 3-3 3 2 3 3"></path>
+        <path d="M12 21c0-1-1-3-3-3s-3 1-3 3 1 3 3 3 3-2 3-3"></path>
+      </svg>
+      Checker
+    </a>
+
+    <!-- Admin Panel Link -->
+    <a id="adminPanelLink" href="/admin.html" style="display:none;" class="nav-item" style="color: var(--secondary);">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      </svg>
+      Admin Panel
+    </a>
+
+    <div class="mt-auto pt-4">
+      <a href="/index.html#pricing" class="btn btn-primary w-full text-xs py-2 gap-2">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        Upgrade to Pro
+      </a>
+    </div>
+  </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer mt-auto p-4 border-t border-slate-100 bg-slate-50/50">
+      <!-- System Health -->
+      <div class="flex items-center gap-3 mb-6 px-3 py-2 bg-white rounded-xl border border-slate-100 shadow-sm">
+        <div class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+        </div>
+        <span class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-500">System Live</span>
+      </div>
+
+      <button id="openProfileBtn" class="user-badge w-full border-none cursor-pointer flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-100 shadow-sm hover:border-blue-200 transition-all mb-3">
+        <div class="user-avatar w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-[10px] font-bold text-white shadow-md" id="userInitial">U</div>
+        <div class="flex flex-col items-start overflow-hidden">
+          <span id="userInfo" class="text-[11px] font-bold text-slate-900 truncate w-full text-left">User Name</span>
+          <span class="text-[9px] text-slate-400 uppercase font-black tracking-widest">Profile</span>
+        </div>
+      </button>
+      
+      <button id="logoutBtn" class="logout-btn w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-red-200 text-red-600 text-[10px] font-black uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        Logout
+      </button>
+    </div>
+  </aside>
+
+<!-- Main Content -->
+<div class="main-wrapper relative min-h-screen overflow-y-auto overflow-x-hidden">
+  <!-- Content Background -->
+  <div class="absolute inset-0 pointer-events-none bg-[#F8F9FA]"></div>
+  <header class="topbar">
+    <div class="flex items-center gap-4">
+      <button id="mobileMenuBtn" class="lg:hidden p-2 -ml-2 text-dim hover:text-main transition-colors">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="flex flex-col">
+        <h1 class="page-title m-0 leading-none text-slate-900">Scraper Hub</h1>
+        <div id="queueStatus" class="text-[9px] font-black uppercase tracking-[0.1em] text-blue-600 mt-1">Core System Standby</div>
+      </div>
+    </div>
+
+    <!-- Global Command Bar (Design Only) -->
+    <div class="hidden md:flex items-center flex-1 max-w-md mx-8">
+        <div class="relative w-full group/search">
+            <input type="text" readonly class="w-full bg-slate-100 border border-slate-200 rounded-full py-2 px-10 text-[10px] font-bold text-slate-500 placeholder:text-slate-400 focus:outline-none transition-all cursor-not-allowed" placeholder="Search sessions, campaigns or commands... (Ctrl+K)">
+            <svg class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+    </div>
+
+    <div class="flex items-center gap-3 sm:gap-6 ml-auto">
+      <!-- Credit Tracker -->
+      <div class="hidden sm:flex items-center gap-3 bg-white px-4 py-2 rounded-2xl border border-slate-100 shadow-sm group/credits">
+        <div class="relative w-8 h-8">
+            <svg class="w-full h-full transform -rotate-90">
+                <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="3" fill="transparent" class="text-slate-100" />
+                <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="3" fill="transparent" class="text-blue-600 transition-colors" stroke-dasharray="88" stroke-dashoffset="88" id="usageCircle" />
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center text-[8px] font-black text-slate-900" id="usageText">0%</div>
+        </div>
+        <div class="flex flex-col">
+            <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-tight">Credits</span>
+            <span class="text-[10px] font-bold text-slate-900" id="usageQuotaEl">0 / 100</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-full border border-slate-100 shadow-sm" id="statusIndicator">
+        <div class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-200 opacity-75" id="statusPing"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-slate-400" id="statusDot"></span>
+        </div>
+        <span id="status" class="text-[10px] font-black uppercase tracking-widest text-slate-500 pr-1">Idle</span>
+      </div>
+
+      <!-- GLOBAL ACTION: Begin Extraction (Hidden on small mobile, moved to floating/sticky below) -->
+      <div class="hidden sm:flex items-center gap-3">
+        <div id="runErrorBox" style="display:none;" class="px-4 py-2 bg-error/10 border border-error/20 text-error rounded-xl text-[9px] font-black uppercase tracking-widest flex items-center gap-2 animate-pulse">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span id="runErrorMessage">Config Error</span>
+        </div>
+        
+        <button id="initializeBtn" class="btn btn-primary btn-glow py-3 px-8 text-xs font-black uppercase tracking-[0.2em] flex items-center gap-3">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <path d="M5 3l14 9-14 9V3z"/>
+          </svg>
+          Begin Extraction
+        </button>
+      </div>
+
+      <div class="hidden md:flex items-center gap-3">
+        <span class="text-[10px] font-black text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20">PREMIUM</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Sticky Action Bar -->
+  <div class="sm:hidden fixed bottom-6 left-6 right-6 z-50">
+    <button id="initializeBtnMobile" onclick="document.getElementById('initializeBtn').click()" class="w-full btn btn-primary btn-glow py-4 px-8 text-xs font-black uppercase tracking-[0.2em] flex items-center justify-center gap-3 shadow-2xl">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+        <path d="M5 3l14 9-14 9V3z"/>
+      </svg>
+      Begin Extraction
+    </button>
+  </div>
+
+  <!-- Content Grid -->
+  <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-6 w-full max-w-[1600px] relative z-10">
+    <!-- LEFT COLUMN: Config (The Setup Flow) -->
+    <div class="flex flex-col gap-4 lg:col-span-8" id="setupFlow">
+      
+      <!-- Horizontal Stepper -->
+      <div class="ui-card p-4 mb-0">
+        <div class="flex items-center justify-between px-2">
+            <div class="flex flex-col items-center gap-2 group/step cursor-pointer" onclick="scrollToPhase(1)">
+                <div id="step-1" class="w-10 h-10 rounded-full step-active flex items-center justify-center text-[12px] font-black shadow-md">1</div>
+                <span id="step-label-1" class="text-[10px] font-black uppercase tracking-widest step-label-active">Identity</span>
+            </div>
+            <div class="h-px flex-1 bg-slate-100 mx-4"></div>
+            <div class="flex flex-col items-center gap-2 group/step cursor-pointer" onclick="scrollToPhase(2)">
+                <div id="step-2" class="w-10 h-10 rounded-full step-not-started flex items-center justify-center text-[12px] font-black">2</div>
+                <span id="step-label-2" class="text-[10px] font-black uppercase tracking-widest step-label-not-started">Keywords</span>
+            </div>
+            <div class="h-px flex-1 bg-slate-100 mx-4"></div>
+            <div class="flex flex-col items-center gap-2 group/step cursor-pointer" onclick="scrollToPhase(3)">
+                <div id="step-3" class="w-10 h-10 rounded-full step-not-started flex items-center justify-center text-[12px] font-black">3</div>
+                <span id="step-label-3" class="text-[10px] font-black uppercase tracking-widest step-label-not-started">Scope</span>
+            </div>
+            <div class="h-px flex-1 bg-slate-100 mx-4"></div>
+            <div class="flex flex-col items-center gap-2 group/step cursor-pointer" onclick="scrollToPhase(4)">
+                <div id="step-4" class="w-10 h-10 rounded-full step-not-started flex items-center justify-center text-[12px] font-black">4</div>
+                <span id="step-label-4" class="text-[10px] font-black uppercase tracking-widest step-label-not-started">Engine</span>
+            </div>
+        </div>
+      </div>
+
+      <!-- Phase 1: Identity -->
+      <div class="relative phase-section" id="phase-1-content">
+        <div class="ui-card p-7 group relative">
+          
+          <div class="flex items-center gap-4 mb-5">
+            <div class="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h2 class="text-lg font-black tracking-tight text-main truncate">Phase 1: Organization</h2>
+              <p class="text-[11px] text-muted font-bold uppercase tracking-widest mt-0.5 truncate">Assign this session to a campaign</p>
+            </div>
+          </div>
+
+          <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 hover:border-blue-200 transition-colors">
+            <div class="flex justify-between items-center mb-3">
+              <label class="field-label m-0 text-[11px] font-black uppercase tracking-widest text-slate-500">Select Campaign Folder</label>
+              <div class="flex gap-3">
+                <button id="addCategoryBtn" class="text-[11px] font-black text-blue-600 hover:scale-105 transition-transform uppercase">+ Create New</button>
+                <button id="deleteCategoryBtn" class="text-[11px] font-black text-red-600 hover:scale-105 transition-transform uppercase">Delete</button>
+              </div>
+            </div>
+            <select id="jobCategory" class="bg-transparent border-slate-200 focus:border-blue-600 text-sm font-bold text-slate-900">
+              <option value="">-- Personal Workspace (Uncategorized) --</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 2: Keywords -->
+      <div class="relative phase-section" id="phase-2-content">
+        <div class="ui-card p-7 group relative">
+          
+          <div class="flex items-center gap-4 mb-5">
+            <div class="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h2 class="text-lg font-black tracking-tight text-main truncate">Phase 2: Target Niches</h2>
+              <p class="text-[11px] text-muted font-bold uppercase tracking-widest mt-0.5 truncate">Who are you looking for?</p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="relative">
+              <textarea id="niches" rows="4" class="font-bold text-sm tracking-tight bg-slate-50 border-slate-200 text-slate-900" placeholder="e.g. Real Estate Agents&#10;Marketing Agencies&#10;Solar Installers"></textarea>
+              <div class="absolute bottom-3 right-3 text-[11px] font-black text-slate-300 uppercase">One per line</div>
+            </div>
+            
+            <!-- Niche Tags -->
+            <div class="flex flex-wrap gap-2 py-2">
+                <span class="text-[10px] font-black uppercase text-muted/60 tracking-widest w-full mb-2">Quick Assist:</span>
+                <button onclick="toggleNicheTag(this, 'Real Estate Agents')" class="tag-pill">Real Estate</button>
+                <button onclick="toggleNicheTag(this, 'Marketing Agencies')" class="tag-pill">Agencies</button>
+                <button onclick="toggleNicheTag(this, 'Dentists')" class="tag-pill">Dentists</button>
+                <button onclick="toggleNicheTag(this, 'Law Firms')" class="tag-pill">Lawyers</button>
+                <button onclick="toggleNicheTag(this, 'Roofing Contractors')" class="tag-pill">Roofing</button>
+                <button onclick="toggleNicheTag(this, 'Gyms & Fitness')" class="tag-pill">Fitness</button>
+            </div>
+
+            <button id="expandNiches" class="btn btn-secondary w-full py-4 text-[11px] font-black uppercase tracking-[0.15em] border-dashed border-2 border-slate-200 hover:border-blue-400 hover:bg-blue-50 transition-all text-slate-600">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="mr-2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 8v8M8 12h8"></path>
+              </svg>
+              Generate Niche Ideas
+            </button>
+            <div id="expandedNiches" class="expanded-niches"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 3: Geographic Scope -->
+      <div class="relative phase-section" id="phase-3-content">
+        <div class="ui-card p-7 group relative overflow-hidden">
+          <div class="absolute top-0 right-0 p-8 opacity-[0.03] pointer-events-none">
+            <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          </div>
+          
+          <div class="flex items-center gap-4 mb-8">
+            <div class="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary border border-secondary/20 shadow-lg shadow-secondary/5">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h2 class="text-xl font-black tracking-tight text-main break-words">Phase 3: Geographic Scope</h2>
+              <p class="text-[11px] text-muted font-bold uppercase tracking-widest mt-0.5">Where is your audience located?</p>
+            </div>
+          </div>
+
+          <div class="space-y-8">
+            <div class="space-y-2 max-w-md">
+              <label for="country" class="text-[11px] font-black uppercase text-slate-500 tracking-widest ml-1">Target Country</label>
+              <div class="relative group/select">
+                <select id="country" class="w-full py-4 px-6 text-sm font-bold bg-slate-50 border-slate-200 rounded-2xl focus:border-blue-600 text-slate-900 transition-all appearance-none cursor-pointer"></select>
+                <div class="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 group-hover/select:text-blue-600 transition-colors">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-5 bg-slate-50 rounded-2xl border border-slate-100 hover:border-blue-200 transition-all shadow-sm">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-[11px] font-black uppercase tracking-[0.2em] text-slate-500">States / Regions</span>
+                        <label class="flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-blue-600 cursor-pointer">
+                            <input type="checkbox" id="selectAllStates" class="w-4 h-4 rounded border-slate-200 bg-white accent-blue-600"> Select All
+                        </label>
+                    </div>
+                    <div class="relative mb-4">
+                        <input id="stateSearch" type="search" class="w-full pl-10 py-3 text-xs font-bold bg-white border-slate-200 rounded-xl focus:border-blue-600 transition-all text-slate-900" placeholder="Filter states...">
+                        <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    </div>
+                    <div id="states" class="grid grid-cols-1 gap-1.5 max-h-56 overflow-y-auto custom-scrollbar pr-2"></div>
+                </div>
+
+                <div class="p-5 bg-slate-50 rounded-2xl border border-slate-100 hover:border-blue-200 transition-all shadow-sm">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-[11px] font-black uppercase tracking-[0.2em] text-slate-500">Specific Cities</span>
+                        <label class="flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-blue-600 cursor-pointer">
+                            <input type="checkbox" id="selectAllCities" class="w-4 h-4 rounded border-slate-200 bg-white accent-blue-600"> Select All
+                        </label>
+                    </div>
+                    <div class="relative mb-4">
+                        <input id="citySearch" type="search" class="w-full pl-10 py-3 text-xs font-bold bg-white border-slate-200 rounded-xl focus:border-blue-600 transition-all text-slate-900" placeholder="Filter cities...">
+                        <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    </div>
+                    <div id="cities" class="grid grid-cols-1 gap-1.5 max-h-56 overflow-y-auto custom-scrollbar pr-2"></div>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 4: Extraction Engine -->
+      <div class="relative phase-section" id="phase-4-content">
+        <div class="ui-card p-7 group relative">
+          <div class="flex items-center gap-4 mb-8">
+            <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary border border-primary/20 shadow-lg shadow-primary/5">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.77 3.77z"></path>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h2 class="text-xl font-black tracking-tight text-main break-words">Phase 4: Extraction Engine</h2>
+              <p class="text-[11px] text-muted font-bold uppercase tracking-widest mt-0.5">Customize your harvesting rules</p>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <!-- Source Toggles -->
+            <div class="grid grid-cols-2 gap-4">
+                <div class="ui-card-interactive p-8 rounded-3xl border-2 border-slate-100 bg-white flex flex-col items-center text-center gap-4 cursor-pointer hover:border-blue-400 transition-all group/toggle relative overflow-hidden shadow-sm" onclick="document.getElementById('includeGoogleMaps').click()">
+                    <input type="checkbox" id="includeGoogleMaps" class="hidden" checked>
+                    <div id="mapsSourceIcon" class="w-12 h-12 rounded-2xl bg-blue-600 flex items-center justify-center text-white shadow-md">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 6V22L8 18L16 22L23 18V2L16 6L8 2L1 6Z"/><path d="M8 2V18"/><path d="M16 6V22"/></svg>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="text-sm font-black uppercase tracking-widest text-slate-900 block">Maps Data</span>
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Business Intelligence</span>
+                    </div>
+                    <div class="absolute top-3 right-3 w-4 h-4 rounded-full border-2 border-blue-200 flex items-center justify-center">
+                        <div id="mapsIndicator" class="w-2 h-2 rounded-full bg-blue-600 shadow-sm"></div>
+                    </div>
+                </div>
+
+                <div class="ui-card-interactive p-8 rounded-3xl border-2 border-slate-100 bg-white flex flex-col items-center text-center gap-4 cursor-pointer hover:border-blue-400 transition-all group/toggle relative overflow-hidden shadow-sm" onclick="document.getElementById('includeSocial').click()">
+                    <input type="checkbox" id="includeSocial" class="hidden">
+                    <div id="socialSourceIcon" class="w-12 h-12 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-400 border border-slate-200 transition-all">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="text-sm font-black uppercase tracking-widest text-slate-900 block">Social Graph</span>
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Email Discovery</span>
+                    </div>
+                    <div class="absolute top-3 right-3 w-4 h-4 rounded-full border-2 border-slate-100 flex items-center justify-center">
+                        <div id="socialIndicator" class="w-2 h-2 rounded-full bg-transparent transition-all"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Platform Selection (Glass Drawers) -->
+            <div id="socialSiteSelection" class="p-6 bg-primary/5 rounded-3xl border border-primary/20 animate-fadeIn" style="display:none;">
+              <label class="text-[9px] font-black uppercase tracking-[0.3em] text-primary mb-5 block">Priority Platforms</label>
+              <div class="grid grid-cols-2 gap-3">
+                 <label class="flex items-center gap-3 p-3.5 bg-black/40 rounded-2xl border border-white/5 cursor-pointer hover:bg-white/10 transition-all">
+                    <input type="checkbox" value="linkedin.com/in" class="sm-site-check w-4 h-4 accent-primary" checked> 
+                    <span class="text-[10px] font-bold text-main uppercase">LinkedIn</span>
+                 </label>
+                 <label class="flex items-center gap-3 p-3.5 bg-black/40 rounded-2xl border border-white/5 cursor-pointer hover:bg-white/10 transition-all">
+                    <input type="checkbox" value="facebook.com" class="sm-site-check w-4 h-4 accent-primary" checked> 
+                    <span class="text-[10px] font-bold text-main uppercase">Facebook</span>
+                 </label>
+              </div>
+            </div>
+
+            <!-- Automation (Premium Card) -->
+            <div id="adminAutoMailCard" class="relative p-6 rounded-3xl border-2 border-blue-400 bg-blue-50/30 group/auto overflow-hidden shadow-sm" style="display:none;">
+                <div class="absolute -top-4 -right-4 w-12 h-12 bg-blue-600 rotate-45 flex items-center justify-center pt-6 pr-6 shadow-md">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="4"><path d="M12 2L15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-10 h-10 rounded-2xl bg-blue-100 flex items-center justify-center text-blue-600 shadow-sm">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-black uppercase tracking-[0.2em] text-slate-900">Outreach Autopilot</h3>
+                        <p class="text-[11px] font-bold text-blue-600 uppercase tracking-widest mt-1">Integrated Sender Module</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-4 p-4 bg-white rounded-2xl border border-slate-100 cursor-pointer hover:bg-slate-50 transition-all shadow-inner" onclick="document.getElementById('enableAutoMail').click()">
+                    <input type="checkbox" id="enableAutoMail" class="w-5 h-5 accent-blue-600 cursor-pointer">
+                    <label for="enableAutoMail" class="text-[10px] font-black uppercase tracking-widest text-slate-900 cursor-pointer">Enable Automation Flow</label>
+                </div>
+            </div>
+        </div>
+      </div>
+
+                <div id="autoMailSettings" style="display:none;" class="mt-4 space-y-4 animate-fadeIn">
+                    <button type="button" onclick="document.getElementById('addSmtpFormObj').style.display='block'" class="w-full py-3 bg-black/20 border border-white/5 rounded-xl text-[9px] font-black uppercase text-dim hover:text-primary transition-all">Configure Outreach Flow</button>
+                    <!-- Keep the form and list but hidden by default -->
+                    <form id="addSmtpFormObj" onsubmit="window.submitNewSmtp(event)" style="display:none;"></form>
+                    <div id="autoMailSmtpList" style="display:none;"></div>
+                    <div id="autoMailSequenceContainer" style="display:none;"></div>
+                    <button id="btnAddAutoMailStep" type="button" style="display:none;"></button>
+                </div>
+                </div>
+
+
+    </div>
+    <!-- RIGHT COLUMN: Results & Intelligence (The Intelligence Hub) -->
+    <div class="flex flex-col gap-6 lg:col-span-4 bg-black/5 rounded-3xl p-2 border border-white/5 min-h-[600px]">
+      
+      <!-- Console / Activity Placeholder -->
+      <div class="ui-card p-7 border-slate-100 bg-white overflow-hidden group shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+                <div class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></div>
+                <h3 class="text-[9px] font-black uppercase tracking-widest text-slate-900">System Activity</h3>
+            </div>
+            <span class="text-[8px] font-bold text-slate-400 uppercase">Live Monitor</span>
+        </div>
+        <div class="space-y-4">
+            <div class="flex items-start gap-3">
+                <span class="feed-bullet bullet-blue mt-1.5"></span>
+                <p class="text-[11px] font-bold text-slate-900 uppercase leading-relaxed tracking-tight">Neural engine synchronized with Google Maps API</p>
+            </div>
+            <div class="flex items-start gap-3">
+                <span class="feed-bullet bullet-blue mt-1.5 opacity-50"></span>
+                <p class="text-[11px] font-bold text-slate-900 uppercase leading-relaxed tracking-tight">SMTP dispatch nodes established (4 active)</p>
+            </div>
+            <div class="flex items-start gap-3">
+                <span class="feed-bullet bullet-blue mt-1.5 opacity-30"></span>
+                <p class="text-[11px] font-bold text-slate-900 uppercase leading-relaxed tracking-tight">User session authorized for high-speed extraction</p>
+            </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-1.5 h-6 bg-blue-600 rounded-full shadow-lg shadow-blue-600/20"></div>
+        <h2 class="text-xs font-black uppercase tracking-[0.3em] text-slate-900">Extraction Intelligence</h2>
+      </div>
+
+      <!-- Live Intelligence Card -->
+      <div class="ui-card p-7 group relative overflow-hidden bg-white shadow-sm">
+        <!-- Dashboard Background Decoration -->
+        <div class="absolute top-0 right-0 p-12 opacity-[0.02] group-hover:opacity-[0.05] transition-opacity pointer-events-none">
+            <svg width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M12 12l7.07-7.07M12 12l-7.07 7.07M12 12l7.07 7.07M12 12l-7.07-7.07"/></svg>
+        </div>
+
+        <div class="flex items-center justify-between mb-8 relative z-10">
+          <div class="flex items-center gap-4">
+            <div class="relative">
+               <div class="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 border border-blue-100 shadow-sm">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                </svg>
+              </div>
+              <span class="absolute -top-1 -right-1 w-4 h-4 bg-blue-500 rounded-full border-4 border-white animate-pulse shadow-blue-500/50 shadow-lg"></span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h2 class="text-xl font-black tracking-tight text-slate-900 break-words">Global Performance</h2>
+              <p class="text-[11px] text-slate-400 font-bold uppercase tracking-widest mt-1">Real-time System Monitoring</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Global Stats Row -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 relative z-10 mb-8">
+          <div class="p-6 bg-slate-50 rounded-3xl border border-slate-100 hover:border-blue-200 transition-all group/stat flex flex-col justify-between shadow-inner overflow-hidden">
+            <span class="text-[8px] font-black uppercase text-slate-400 tracking-wider block mb-3 opacity-60 truncate">Throughput</span>
+            <div class="flex items-baseline flex-wrap gap-1">
+              <span class="text-2xl font-black text-slate-900 group-hover/stat:text-blue-600 transition-colors tracking-tighter">1.2</span>
+              <span class="text-[10px] font-bold text-slate-400 uppercase">k/m</span>
+              <div class="ml-auto flex items-center gap-1 text-[9px] font-black text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">+4%</div>
+            </div>
+          </div>
+
+          <div class="p-6 bg-slate-50 rounded-3xl border border-slate-100 hover:border-blue-200 transition-all group/stat flex flex-col justify-between shadow-inner overflow-hidden">
+            <span class="text-[8px] font-black uppercase text-slate-400 tracking-wider block mb-3 opacity-60 truncate">Active Nodes</span>
+            <div class="flex items-baseline gap-1">
+              <span class="text-2xl font-black text-slate-900 group-hover/stat:text-blue-600 transition-colors tracking-tighter">84</span>
+              <div class="w-2 h-2 rounded-full bg-blue-500 animate-pulse ml-2"></div>
+            </div>
+          </div>
+
+          <div class="p-6 bg-slate-50 rounded-3xl border border-slate-100 hover:border-red-200 transition-all group/stat flex flex-col justify-between shadow-inner col-span-2 sm:col-span-1 overflow-hidden">
+            <span class="text-[8px] font-black uppercase text-slate-400 tracking-wider block mb-3 opacity-60 truncate">Engine Lag</span>
+            <div class="flex items-baseline gap-1">
+              <span class="text-2xl font-black text-slate-900 group-hover/stat:text-red-500 transition-colors tracking-tighter">240</span>
+              <span class="text-[10px] font-bold text-slate-400 uppercase">ms</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="relative bg-slate-50 rounded-3xl border border-slate-100 p-6 overflow-hidden mb-6 shadow-inner">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-2 text-[10px] font-black text-slate-400 uppercase tracking-[0.25em]">
+                    <div class="w-2 h-2 rounded-full bg-blue-600 shadow-sm"></div>
+                    Engine Intelligence Feed
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <div id="liveLeadCount" class="text-[9px] font-black bg-white px-3 py-1.5 rounded-xl border border-slate-200 uppercase tracking-widest whitespace-nowrap text-slate-900">0 LEADS</div>
+                    <div id="livePhoneCount" class="text-[9px] font-black bg-blue-50 text-blue-600 px-3 py-1.5 rounded-xl border border-blue-100 uppercase tracking-widest whitespace-nowrap">0 PHONES</div>
+                </div>
+            </div>
+            
+            <div class="h-[280px] overflow-y-auto custom-scrollbar pr-2" id="feedScrollArea">
+                <ul id="events" class="events-feed space-y-1 font-mono text-[11px] text-slate-600">
+                    <li id="feedPlaceholder" class="h-full flex flex-col items-center justify-center opacity-30 py-20">
+                        <div class="radar-icon mb-4">
+                            <div class="radar-circle border-blue-200"></div>
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-blue-600"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                        </div>
+                        <span class="text-[10px] font-black uppercase tracking-[0.4em] text-slate-400">Standby for Telemetry...</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-6 relative z-10">
+            <div id="currentFiles" class="space-y-3">
+               <div class="flex items-center gap-2 mb-2">
+                   <div class="w-1 h-3 bg-primary rounded-full"></div>
+                   <p class="text-[9px] font-black uppercase tracking-[0.2em] text-muted">Data Shards</p>
+               </div>
+               <ul id="files" class="flex flex-wrap gap-2"></ul>
+            </div>
+            
+            <div id="currentPhones" class="space-y-3">
+               <div class="flex items-center gap-2 mb-2">
+                   <div class="w-1 h-3 bg-secondary rounded-full"></div>
+                   <p class="text-[9px] font-black uppercase tracking-[0.2em] text-secondary">Phone Registers</p>
+               </div>
+               <ul id="phoneFiles" class="flex flex-wrap gap-2"></ul>
+            </div>
+        </div>
+      </div>
+
+      <!-- History Card -->
+      <div class="ui-card p-7 group">
+        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 mb-8">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary shadow-inner border border-primary/20 group-hover:scale-110 transition-transform">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+                <path d="M12 7v5l4 2"></path>
+              </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h2 class="text-lg font-black tracking-tight text-main break-words">Extraction Archive</h2>
+              <p class="text-[11px] text-muted font-bold uppercase tracking-widest mt-1">Previous session records</p>
+            </div>
+          </div>
+          <select id="historyCategoryFilter" class="w-auto min-w-[140px] max-w-full py-3 px-6 text-[10px] font-black uppercase tracking-widest bg-white/5 border-white/10 rounded-xl focus:border-primary transition-all">
+            <option value="all">Global History</option>
+          </select>
+        </div>
+        <div id="history" class="space-y-4 custom-scrollbar max-h-[600px] overflow-y-auto pr-2">
+            <!-- Empty State Placeholder -->
+            <div id="historyPlaceholder" class="flex flex-col items-center justify-center py-20 px-6 text-center border-2 border-dashed border-white/5 rounded-3xl group/empty hover:border-primary/20 transition-all">
+                <div class="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center text-muted/30 mb-4 group-hover/empty:scale-110 group-hover/empty:text-primary/50 transition-all">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M21 8V21H3V8"></path>
+                        <path d="M1 3H23V8H1V3Z"></path>
+                        <path d="M10 12H14"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xs font-black uppercase tracking-[0.2em] text-muted/50 mb-2">Intelligence Archive Empty</h3>
+                <p class="text-[10px] font-bold text-muted/30 max-w-[200px] leading-relaxed uppercase">Your past extractions will appear here once you complete a session.</p>
+            </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- File Preview Modal -->
+<div id="filePreviewModal" class="modal-overlay" style="display:none;">
+  <div class="modal-container">
+    <div class="modal-header">
+      <h3 id="modalFileName">Loading...</h3>
+      <button id="closeModalBtn"
+        class="modal-close-btn mt-2 w-full py-2.5 bg-brand-primary hover:bg-blue-600 text-white rounded-md text-sm font-semibold transition-all duration-200 flex items-center justify-center shadow-glow cursor-pointer gap-2">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalFileContent">
+      <!-- Text or Table content injected here -->
+    </div>
+    <div class="modal-footer">
+      <a id="modalDownloadBtn" href="#"
+        class="mt-2 w-full py-2.5 bg-brand-primary hover:bg-blue-600 text-white rounded-md text-sm font-semibold transition-all duration-200 flex items-center justify-center shadow-glow cursor-pointer gap-2">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Download File
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PROFILE MODAL ========== -->
+<div id="profileModal" class="modal-backdrop">
+  <div class="ui-card w-full max-w-md p-0 overflow-hidden animate-fadeIn border-slate-200 shadow-2xl bg-white">
+    <!-- Modal Header -->
+    <div class="p-8 pb-6 flex items-center justify-between relative overflow-hidden bg-slate-50">
+      <div class="flex items-center gap-5 relative z-10">
+        <div class="w-16 h-16 rounded-2xl bg-blue-600 p-1 shadow-lg">
+            <div class="w-full h-full rounded-xl bg-white flex items-center justify-center font-black text-2xl text-blue-600" id="userInitial">?</div>
+        </div>
+        <div>
+          <div class="text-xl font-black text-slate-900 tracking-tight" id="profileName">Loading...</div>
+          <div class="text-[11px] font-bold text-slate-500 uppercase tracking-widest mt-1 opacity-70" id="profileEmail">...</div>
+        </div>
+      </div>
+      <button id="closeProfileBtn" class="p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-200 rounded-xl transition-all relative z-10">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></button>
+    </div>
+
+    <!-- Usage Grid -->
+    <div class="grid grid-cols-2 gap-4 p-8 pt-0">
+      <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-1">
+        <span class="text-[9px] font-black uppercase tracking-widest text-slate-400">Account Tier</span>
+        <span id="profilePlan" class="text-sm font-black text-blue-600">–</span>
+      </div>
+      <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-1">
+        <span class="text-[9px] font-black uppercase tracking-widest text-slate-400">Profile Status</span>
+        <span id="profileStatus" class="text-sm font-black text-blue-600 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span> ACTIVE</span>
+      </div>
+      <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-1">
+        <span class="text-[9px] font-black uppercase tracking-widest text-slate-400">Daily Volume</span>
+        <span id="profileDailyUsage" class="text-sm font-black text-slate-900 tracking-tight">–</span>
+      </div>
+      <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-1">
+        <span class="text-[9px] font-black uppercase tracking-widest text-slate-400">Monthly Cap</span>
+        <span id="profileMonthlyUsage" class="text-sm font-black text-slate-900 tracking-tight">–</span>
+      </div>
+    </div>
+
+    <div class="mx-8 border-t border-slate-100"></div>
+
+    <!-- Security Section -->
+    <div class="p-8">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h4 class="text-xs font-black uppercase tracking-widest text-slate-900">Security Settings</h4>
+      </div>
+      
+      <form id="changePasswordForm" class="space-y-4">
+        <div class="relative group">
+          <input type="password" id="currentPassword" class="py-4 pl-5 pr-12 text-xs font-bold bg-slate-50 border-slate-200 group-hover:border-slate-300 transition-all" placeholder="Current Authentication Password" required>
+          <button type="button" onclick="togglePwdVisibility('currentPassword','eyeOffCur','eyeOnCur')" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-900">
+            <svg id="eyeOnCur" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg id="eyeOffCur" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+        <div class="relative group">
+          <input type="password" id="newPassword" class="py-4 pl-5 pr-12 text-xs font-bold bg-slate-50 border-slate-200 group-hover:border-slate-300 transition-all" placeholder="New Access Password" required minlength="6">
+          <button type="button" onclick="togglePwdVisibility('newPassword','eyeOffNew','eyeOnNew')" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-900">
+            <svg id="eyeOnNew" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg id="eyeOffNew" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+        <div id="passwordMessage" class="hidden p-4 rounded-xl text-[10px] font-black uppercase tracking-widest text-center"></div>
+        <button type="submit" id="pwdSubmitBtn" class="btn btn-primary w-full py-4 text-[10px] font-black uppercase tracking-[0.2em] shadow-xl">Update Password Credentials</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<script>
+    function toggleNicheTag(btn, tag) {
+        btn.classList.toggle('active');
+        const area = document.getElementById('niches');
+        let lines = area.value.split('\n').filter(l => l.trim() !== '');
+        
+        if (btn.classList.contains('active')) {
+            if (!lines.includes(tag)) lines.push(tag);
+        } else {
+            lines = lines.filter(l => l !== tag);
+        }
+        area.value = lines.join('\n');
+    }
+
+    function scrollToPhase(num) {
+        const el = document.getElementById(`phase-${num}-content`);
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+    
+    // Quick search for states
+    document.getElementById('stateSearch')?.addEventListener('input', function(e) {
+        const term = e.target.value.toLowerCase();
+        document.querySelectorAll('#states label').forEach(label => {
+            const text = label.textContent.toLowerCase();
+            label.style.display = text.includes(term) ? 'flex' : 'none';
+        });
+    });
+</script>
+
+<script>
+  function togglePwdVisibility(inputId, eyeOffId, eyeOnId) {
+    const inp = document.getElementById(inputId);
+    const on = document.getElementById(eyeOnId);
+    const off = document.getElementById(eyeOffId);
+    if (inp.type === 'password') {
+      inp.type = 'text';
+      on.style.display = 'none';
+      off.style.display = 'block';
+    } else {
+      inp.type = 'password';
+      on.style.display = 'block';
+      off.style.display = 'none';
+    }
+  }
+
+  // Profile modal open/close
+  const profileModal = document.getElementById('profileModal');
+  const openProfileBtn = document.getElementById('openProfileBtn');
+  const closeProfileBtn = document.getElementById('closeProfileBtn');
+
+  function openProfile() {
+    profileModal.style.display = 'flex';
+  }
+  function closeProfile() {
+    profileModal.style.display = 'none';
+    document.getElementById('changePasswordForm').reset();
+    const msgEl = document.getElementById('passwordMessage');
+    msgEl.style.display = 'none';
+    msgEl.textContent = '';
+  }
+  openProfileBtn?.addEventListener('click', () => profileModal.classList.add('active'));
+  closeProfileBtn?.addEventListener('click', () => profileModal.classList.remove('active'));
+  window.addEventListener('click', (e) => { if (e.target === profileModal) profileModal.classList.remove('active'); });
+
+  window.togglePwdVisibility = function(inputId, offIconId, onIconId) {
+    const input = document.getElementById(inputId);
+    const offIcon = document.getElementById(offIconId);
+    const onIcon = document.getElementById(onIconId);
+    if (input.type === 'password') {
+      input.type = 'text';
+      offIcon.style.display = 'block';
+      onIcon.style.display = 'none';
+    } else {
+      input.type = 'password';
+      offIcon.style.display = 'none';
+      onIcon.style.display = 'block';
+    }
+  };
+
+  window.populateProfileModal = function (user) {
+    document.getElementById('profileName').textContent = user.username || '–';
+    document.getElementById('profileEmail').textContent = user.email || 'No email on record';
+    document.getElementById('userInitial').textContent = (user.username || '?').charAt(0).toUpperCase();
+
+    const rawPlan = (user.subscriptionPlan || '').toLowerCase().trim();
+    let planLabel = user.subscriptionPlan || '–';
+    
+    const planEl = document.getElementById('profilePlan');
+    planEl.textContent = planLabel.charAt(0).toUpperCase() + planLabel.slice(1);
+    
+    const dailyLimit = rawPlan === 'premium' ? 6000 : (rawPlan === 'advance' ? 1000 : (rawPlan === 'basic' ? 300 : 100));
+    const monthlyLimit = rawPlan === 'premium' ? 180000 : (rawPlan === 'advance' ? 30000 : (rawPlan === 'basic' ? 9000 : 3000));
+    const d = user.usage?.dailyCount ?? 0;
+    const m = user.usage?.monthlyCount ?? 0;
+    document.getElementById('profileDailyUsage').textContent = `${d} / ${dailyLimit}`;
+    document.getElementById('profileMonthlyUsage').textContent = `${m} / ${monthlyLimit}`;
+  };
+
+  // Change Password form handler
+  const changePasswordForm = document.getElementById('changePasswordForm');
+  const msgEl = document.getElementById('passwordMessage');
+
+  changePasswordForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const currentPassword = document.getElementById('currentPassword').value;
+    const newPassword = document.getElementById('newPassword').value;
+    const btn = document.getElementById('pwdSubmitBtn');
+
+    msgEl.classList.add('hidden');
+    btn.disabled = true;
+    const originalText = btn.textContent;
+    btn.textContent = 'SECURELY UPDATING...';
+
+    try {
+      const res = await fetch('/api/auth/password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ currentPassword, newPassword })
+      });
+      const data = await res.json();
+
+      msgEl.classList.remove('hidden');
+      if (res.ok) {
+        msgEl.textContent = 'CREDENTIALS UPDATED SUCCESSFULLY';
+        msgEl.className = 'p-4 rounded-xl text-[10px] font-black uppercase tracking-widest text-center bg-success/10 text-success border border-success/20';
+        changePasswordForm.reset();
+      } else {
+        msgEl.textContent = data.error || 'AUTHENTICATION UPDATE FAILED';
+        msgEl.className = 'p-4 rounded-xl text-[10px] font-black uppercase tracking-widest text-center bg-error/10 text-error border border-error/20';
+      }
+    } catch {
+      msgEl.textContent = 'NETWORK COMMUNICATION ERROR';
+      msgEl.className = 'p-4 rounded-xl text-[10px] font-black uppercase tracking-widest text-center bg-error/10 text-error border border-error/20';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = originalText;
+    }
+  });
+  // --- Phase Navigation Logic ---
+  window.scrollToPhase = function(phaseId) {
+    const element = document.getElementById(`phase-${phaseId}-content`);
+    if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        
+        // Update stepper UI
+        for (let i = 1; i <= 4; i++) {
+            const step = document.getElementById(`step-${i}`);
+            if (!step) continue;
+            
+            const stepText = step.nextElementSibling;
+            if (i === phaseId) {
+                step.classList.remove('bg-white/5', 'border-white/10', 'text-muted', 'bg-success/20', 'border-success', 'text-success');
+                step.classList.add('bg-primary/20', 'border-primary', 'text-primary', 'shadow-neon');
+                stepText.classList.remove('text-muted', 'text-success');
+                stepText.classList.add('text-primary');
+            } else if (i < phaseId) {
+                step.classList.remove('bg-primary/20', 'border-primary', 'text-primary', 'shadow-neon', 'bg-white/5', 'border-white/10', 'text-muted');
+                step.classList.add('bg-success/20', 'border-success', 'text-success');
+                stepText.classList.remove('text-muted', 'text-primary');
+                stepText.classList.add('text-success');
+            } else {
+                step.classList.remove('bg-primary/20', 'border-primary', 'text-primary', 'shadow-neon', 'bg-success/20', 'border-success', 'text-success');
+                step.classList.add('bg-white/5', 'border-white/10', 'text-muted');
+                stepText.classList.remove('text-primary', 'text-success');
+                stepText.classList.add('text-muted');
+            }
+        }
+    }
+  };
+
+  // --- Toggle Source Logic ---
+  const mapsCheck = document.getElementById('includeGoogleMaps');
+  const socialCheck = document.getElementById('includeSocial');
+  
+  if (mapsCheck && socialCheck) {
+    function updateSourceUI() {
+        const mapsIcon = document.getElementById('mapsSourceIcon');
+        const mapsIndicator = document.getElementById('mapsIndicator');
+        const socialIcon = document.getElementById('socialSourceIcon');
+        const socialIndicator = document.getElementById('socialIndicator');
+
+        if (mapsCheck.checked) {
+            mapsIcon.classList.remove('bg-white/5', 'text-muted', 'border-white/10');
+            mapsIcon.classList.add('bg-primary/20', 'text-primary', 'border-primary/20', 'shadow-neon');
+            mapsIndicator.classList.remove('bg-transparent');
+            mapsIndicator.classList.add('bg-primary', 'shadow-neon');
+        } else {
+            mapsIcon.classList.add('bg-white/5', 'text-muted', 'border-white/10');
+            mapsIcon.classList.remove('bg-primary/20', 'text-primary', 'border-primary/20', 'shadow-neon');
+            mapsIndicator.classList.add('bg-transparent');
+            mapsIndicator.classList.remove('bg-primary', 'shadow-neon');
+        }
+
+        if (socialCheck.checked) {
+            socialIcon.classList.remove('bg-white/5', 'text-muted', 'border-white/10');
+            socialIcon.classList.add('bg-primary/20', 'text-primary', 'border-primary/20', 'shadow-neon');
+            socialIndicator.classList.remove('bg-transparent');
+            socialIndicator.classList.add('bg-primary', 'shadow-neon');
+            document.getElementById('socialSiteSelection').style.display = 'block';
+        } else {
+            socialIcon.classList.add('bg-white/5', 'text-muted', 'border-white/10');
+            socialIcon.classList.remove('bg-primary/20', 'text-primary', 'border-primary/20', 'shadow-neon');
+            socialIndicator.classList.add('bg-transparent');
+            socialIndicator.classList.remove('bg-primary', 'shadow-neon');
+            document.getElementById('socialSiteSelection').style.display = 'none';
+        }
+    }
+
+    mapsCheck.addEventListener('change', updateSourceUI);
+    socialCheck.addEventListener('change', updateSourceUI);
+    
+    // Initial call
+    updateSourceUI();
+  }
+</script>
+
+<script type="module" src="app.js?v=2.3"></script>

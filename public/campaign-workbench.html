@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campaign Workbench</title>
+  <link rel="icon" type="image/x-icon" href="/vite.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="tailwind-config.js"></script>
+  <link rel="stylesheet" href="styles.css?v=neo">
+<script src="/js/apk-bridge.js"></script>
+  <style>
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .glass-input {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      transition: var(--transition);
+      color: white !important;
+    }
+
+    .glass-input:focus {
+      border-color: var(--primary) !important;
+      background: rgba(139, 92, 246, 0.05) !important;
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);
+    }
+
+    #filePreview,
+    #recipientList,
+    #eventList {
+      overscroll-behavior: contain;
+      content-visibility: auto;
+      contain: layout paint style;
+    }
+
+    #filePreview table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    #filePreview th,
+    #filePreview td {
+      word-break: break-word;
+      padding: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+  </style>
+</head>
+  <main class="max-w-7xl mx-auto px-4 py-12 lg:px-6 relative z-10">
+    <div class="flex items-center justify-between gap-6 flex-wrap mb-12">
+      <div>
+        <a id="backLink" href="/sender.html" class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-muted hover:text-primary transition-colors mb-4">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Back to Dashboard
+        </a>
+        <h1 id="pageTitle" class="text-3xl lg:text-5xl font-black text-main tracking-tighter italic">Campaign Workbench</h1>
+        <p id="pageSubtitle" class="text-xs text-muted font-bold uppercase tracking-[0.3em] mt-3">Loading Configuration...</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="modeToggleBtn" class="btn px-6 py-3.5 rounded-2xl border border-white/10 bg-white/5 text-xs font-black uppercase tracking-widest hover:bg-white/10">Switch Mode</button>
+        <button id="saveBtn" class="btn btn-primary px-8 py-3.5 rounded-2xl text-xs font-black uppercase tracking-[0.2em] shadow-neon">Save Changes</button>
+      </div>
+    </div>
+
+    <div id="alertBox" class="hidden mb-4 rounded-md border px-4 py-3 text-sm"></div>
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+      <div class="ui-card p-6 bg-black/20 border-white/5">
+        <div class="text-[10px] font-black uppercase tracking-[0.2em] text-muted mb-2">Total Sent</div>
+        <div id="statSent" class="text-3xl font-black text-main">0</div>
+      </div>
+      <div class="ui-card p-6 bg-black/20 border-white/5">
+        <div class="text-[10px] font-black uppercase tracking-[0.2em] text-muted mb-2">Delivery Rate</div>
+        <div id="statDeliveryRate" class="text-3xl font-black text-success">0%</div>
+      </div>
+      <div class="ui-card p-6 bg-black/20 border-white/5">
+        <div class="text-[10px] font-black uppercase tracking-[0.2em] text-muted mb-2">Open Rate</div>
+        <div id="statOpenRate" class="text-3xl font-black text-secondary">0%</div>
+      </div>
+      <div class="ui-card p-6 bg-black/20 border-white/5">
+        <div class="text-[10px] font-black uppercase tracking-[0.2em] text-muted mb-2">Click Rate</div>
+        <div id="statClickRate" class="text-3xl font-black text-primary">0%</div>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 xl:grid-cols-[1.4fr_0.9fr] gap-8">
+      <section class="ui-card">
+        <div class="px-8 py-6 border-b border-white/5 flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-black tracking-tight text-main">Overview</h2>
+            <p class="text-xs text-muted font-bold uppercase tracking-widest mt-1">Campaign Parameters & Configuration</p>
+          </div>
+          <span id="statusPill" class="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">-</span>
+        </div>
+        <div class="p-8 space-y-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <label class="block space-y-2">
+              <span class="text-[10px] font-black uppercase tracking-widest text-muted/60 ml-1">Campaign Name</span>
+              <input id="campaignNameInput" type="text" class="glass-input w-full px-5 py-3.5 rounded-2xl text-sm font-bold" />
+            </label>
+            <div class="block space-y-2" id="categoryFieldWrap">
+              <div class="flex justify-between items-center px-1">
+                <span class="text-[10px] font-black uppercase tracking-widest text-muted/60">Scraper Campaign</span>
+                <button id="addCategoryBtn" class="text-[10px] font-black text-primary uppercase tracking-widest hover:text-secondary transition-colors">+ NEW</button>
+              </div>
+              <select id="categorySelect" class="glass-input w-full px-5 py-3.5 rounded-2xl text-sm font-bold appearance-none cursor-pointer">
+                <option value="">-- No Campaign --</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <label class="block space-y-2">
+              <span class="text-[10px] font-black uppercase tracking-widest text-muted/60 ml-1">Timezone</span>
+              <select id="timezoneInput" class="glass-input w-full px-5 py-3.5 rounded-2xl text-sm font-bold appearance-none cursor-pointer">
+                <option value="">Select timezone</option>
+              </select>
+            </label>
+            <div class="grid grid-cols-2 gap-4">
+              <label class="block space-y-2">
+                <span class="text-[10px] font-black uppercase tracking-widest text-muted/60 ml-1">Start</span>
+                <input id="startTimeInput" type="time" class="glass-input w-full px-5 py-3.5 rounded-2xl text-sm font-bold" />
+              </label>
+              <label class="block space-y-2">
+                <span class="text-[10px] font-black uppercase tracking-widest text-muted/60 ml-1">End</span>
+                <input id="endTimeInput" type="time" class="glass-input w-full px-5 py-3.5 rounded-2xl text-sm font-bold" />
+              </label>
+            </div>
+          </div>
+
+          <label class="block space-y-2" id="nichesFieldWrap">
+            <span class="text-[10px] font-black uppercase tracking-widest text-muted/60 ml-1">Niches</span>
+            <textarea id="nichesInput" rows="3" class="glass-input w-full px-5 py-3.5 rounded-2xl text-sm font-bold" placeholder="One niche per line"></textarea>
+          </label>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="locationFieldWrap">
+            <label class="block space-y-2">
+              <span class="text-[10px] font-black uppercase tracking-widest text-muted/60 ml-1">Country</span>
+              <input id="countryInput" type="text" class="glass-input w-full px-5 py-3.5 rounded-2xl text-sm font-bold" />
+            </label>
+            <label class="block space-y-2">
+              <span class="text-[10px] font-black uppercase tracking-widest text-muted/60 ml-1">Cities</span>
+              <input id="citiesInput" type="text" class="glass-input w-full px-5 py-3.5 rounded-2xl text-sm font-bold" placeholder="Comma separated" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <label class="block space-y-2">
+              <span class="text-[10px] font-black uppercase tracking-widest text-muted/60 ml-1">SMTP Host</span>
+              <input id="smtpHostInput" type="text" class="glass-input w-full px-5 py-3.5 rounded-2xl text-sm font-bold" />
+            </label>
+            <label class="block space-y-2">
+              <span class="text-[10px] font-black uppercase tracking-widest text-muted/60 ml-1">SMTP Port</span>
+              <input id="smtpPortInput" type="number" class="glass-input w-full px-5 py-3.5 rounded-2xl text-sm font-bold" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <label class="block space-y-2">
+              <span class="text-[10px] font-black uppercase tracking-widest text-muted/60 ml-1">SMTP User</span>
+              <input id="smtpUserInput" type="text" class="glass-input w-full px-5 py-3.5 rounded-2xl text-sm font-bold" />
+            </label>
+            <label class="block space-y-2">
+              <span class="text-[10px] font-black uppercase tracking-widest text-muted/60 ml-1">SMTP Pass</span>
+              <input id="smtpPassInput" type="text" class="glass-input w-full px-5 py-3.5 rounded-2xl text-sm font-bold" />
+            </label>
+          </div>
+
+          <label class="block space-y-2">
+            <span class="text-[10px] font-black uppercase tracking-widest text-muted/60 ml-1">Saved SMTP IDs</span>
+            <input id="smtpAccountIdsInput" type="text" class="glass-input w-full px-5 py-3.5 rounded-2xl text-sm font-bold" placeholder="Comma separated SMTP account IDs" />
+          </label>
+        </div>
+      </section>
+
+      <section class="space-y-8">
+        <div class="ui-card">
+          <div class="px-8 py-6 border-b border-white/5 flex items-center justify-between">
+            <div>
+              <h2 class="text-xl font-black tracking-tight text-main">Follow-up Flow</h2>
+              <p class="text-[10px] text-muted font-bold uppercase tracking-widest mt-1">Sequence Automation Steps</p>
+            </div>
+            <button id="addStepBtn" class="btn px-4 py-2.5 rounded-2xl border border-white/10 bg-white/5 text-[10px] font-black uppercase tracking-widest hover:bg-white/10">Add Step</button>
+          </div>
+          <div id="sequenceEditor" class="p-8 space-y-6"></div>
+        </div>
+
+        <div class="ui-card">
+          <div class="px-8 py-6 border-b border-white/5">
+            <h2 class="text-xl font-black tracking-tight text-main">Recipients Snapshot</h2>
+          </div>
+          <div id="recipientList" class="max-h-[320px] overflow-auto divide-y divide-white/5 p-4"></div>
+        </div>
+
+        <div class="ui-card">
+          <div class="px-8 py-6 border-b border-white/5">
+            <h2 class="text-xl font-black tracking-tight text-main">Recent Tracking</h2>
+          </div>
+          <div id="eventList" class="max-h-[320px] overflow-auto divide-y divide-white/5 p-4"></div>
+        </div>
+
+        <div class="ui-card">
+          <div class="px-8 py-6 border-b border-white/5">
+            <h2 class="text-xl font-black tracking-tight text-main">Generated Files</h2>
+          </div>
+          <div id="fileList" class="divide-y divide-white/5 p-4"></div>
+        </div>
+
+        <div class="ui-card overflow-hidden">
+          <div class="px-8 py-6 border-b border-white/5 flex items-center justify-between gap-3">
+            <h2 id="previewTitle" class="text-lg font-black tracking-tight text-muted italic">No file selected</h2>
+            <a id="previewDownloadLink" href="#" target="_blank" class="hidden btn btn-primary px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest">Download</a>
+          </div>
+          <div id="filePreview" class="max-h-[480px] overflow-auto p-8 text-sm text-muted">Select a file above to preview it here.</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="campaign-workbench.js"></script>
+</body>
+</html>

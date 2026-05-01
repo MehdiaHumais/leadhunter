@@ -1,0 +1,638 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeadHunter — Sender Campaigns</title>
+<link rel="icon" type="image/x-icon" href="/vite.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link
+  href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Fira+Sans:wght@300;400;500;600;700&amp;display=swap"
+  rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="tailwind-config.js"></script>
+<link rel="stylesheet" href="styles.css?v=neo">
+<script src="/js/apk-bridge.js"></script>
+
+
+
+
+<!-- Sidebar (Cloned exactly from dashboard.html for seamless navigation) -->
+
+<!-- Mobile Overlay -->
+<div id="mobileOverlay" class="mobile-overlay"></div>
+
+<!-- Sidebar -->
+<aside id="mainSidebar" class="sidebar lg:translate-x-0">
+  <div class="sidebar-logo">
+    <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center shrink-0 shadow-lg">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 8v4l3 3" />
+      </svg>
+    </div>
+    <span>Lead<span class="text-blue-600">Hunter</span></span>
+  </div>
+  
+  <nav class="sidebar-nav">
+    <a href="/dashboard.html" id="navScraper" class="nav-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+        <path d="M8 21h8M12 17v4"></path>
+      </svg>
+      Scraper
+    </a>
+    <a href="/sender.html" id="navSender" class="nav-item active">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="m22 2-7 20-4-9-9-4Z"></path>
+        <path d="M22 2 11 13"></path>
+      </svg>
+      Sender
+    </a>
+    <a href="/campaigns.html" class="nav-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+      </svg>
+        Campaigns
+    </a>
+    <a href="/checker.html" id="navChecker" style="display:none;" class="nav-item">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 12l2 2 4-4"></path>
+        <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"></path>
+        <path d="M3 12c1 0 3-1 3-3S4 6 3 6 0 7 0 9s2 3 3 3"></path>
+        <path d="M12 3c0 1-1 3-3 3S6 4 6 3s1-3 3-3 3 2 3 3"></path>
+        <path d="M12 21c0-1-1-3-3-3s-3 1-3 3 1 3 3 3 3-2 3-3"></path>
+      </svg>
+      Checker
+    </a>
+
+    <!-- Admin Panel Link -->
+    <a id="adminPanelLink" href="/admin.html" style="display:none;" class="nav-item" style="color: var(--secondary);">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      </svg>
+      Admin Panel
+    </a>
+
+    <div class="mt-auto pt-4">
+      <a href="/index.html#pricing" class="btn btn-primary w-full text-xs py-2 gap-2">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        Upgrade to Pro
+      </a>
+    </div>
+  </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer mt-auto p-4 border-t border-slate-100 bg-slate-50/50">
+      <!-- System Health -->
+      <div class="flex items-center gap-3 mb-6 px-3 py-2 bg-white rounded-xl border border-slate-100 shadow-sm">
+        <div class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+        </div>
+        <span class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-500">System Live</span>
+      </div>
+
+      <button id="openProfileBtn" class="user-badge w-full border-none cursor-pointer flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-100 shadow-sm hover:border-blue-200 transition-all mb-3">
+        <div class="user-avatar w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-[10px] font-bold text-white shadow-md" id="userInitial">U</div>
+        <div class="flex flex-col items-start overflow-hidden">
+          <span id="userInfo" class="text-[11px] font-bold text-slate-900 truncate w-full text-left">User Name</span>
+          <span class="text-[9px] text-slate-400 uppercase font-black tracking-widest">Profile</span>
+        </div>
+      </button>
+      
+      <button id="logoutBtn" class="logout-btn w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-red-200 text-red-600 text-[10px] font-black uppercase tracking-widest hover:bg-red-600 hover:text-white transition-all">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        Logout
+      </button>
+    </div>
+</aside>
+
+
+<!-- Main Content -->
+<div class="main-wrapper relative overflow-hidden bg-[#F8F9FA]">
+  <!-- Content Background -->
+  <div class="absolute inset-0 pointer-events-none bg-[#F8F9FA]"></div>
+
+  <header class="topbar relative z-20">
+    <div class="flex items-center gap-4">
+      <button id="mobileMenuBtn" class="lg:hidden p-2 -ml-2 text-slate-600 hover:text-slate-900 transition-colors">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="flex flex-col">
+          <h1 class="page-title m-0 leading-none text-slate-900">Sender Hub</h1>
+          <div id="campaignStatusBadge" class="text-[9px] font-black uppercase tracking-[0.1em] text-blue-600 mt-1">Ready for Outreach</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="p-6 max-w-7xl mx-auto w-full">
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div class="ui-card group overflow-hidden">
+        <div class="absolute top-0 right-0 p-4 opacity-[0.05] group-hover:opacity-[0.1] transition-opacity">
+          <svg width="60" height="60" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z"></path></svg>
+        </div>
+        <span class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-500 mb-2 block">Total Sent</span>
+        <div class="flex items-baseline gap-2">
+            <span class="text-3xl font-black text-slate-900" id="kpiTotalSent">0</span>
+            <span class="text-[9px] font-bold text-blue-600 uppercase">Active</span>
+        </div>
+      </div>
+
+      <div class="ui-card group overflow-hidden">
+        <div class="absolute top-0 right-0 p-4 opacity-[0.05] group-hover:opacity-[0.1] transition-opacity">
+          <svg width="60" height="60" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="M22 4L12 14.01L9 11.01"></path></svg>
+        </div>
+        <span class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-500 mb-2 block">Delivery Rate</span>
+        <span class="text-3xl font-black text-blue-600" id="kpiDeliveryRate">0%</span>
+      </div>
+
+      <div class="ui-card group overflow-hidden">
+        <div class="absolute top-0 right-0 p-4 opacity-[0.05] group-hover:opacity-[0.1] transition-opacity">
+          <svg width="60" height="60" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        </div>
+        <span class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-500 mb-2 block">Open Rate</span>
+        <span class="text-3xl font-black text-amber-500" id="kpiOpenRate">0%</span>
+      </div>
+
+      <div class="ui-card group overflow-hidden">
+        <div class="absolute top-0 right-0 p-4 opacity-[0.05] group-hover:opacity-[0.1] transition-opacity">
+          <svg width="60" height="60" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M15 3h6v6"></path><path d="M9 21V9"></path><path d="M9 11h12"></path></svg>
+        </div>
+        <span class="text-[9px] font-black uppercase tracking-[0.2em] text-slate-500 mb-2 block">Click Rate</span>
+        <span class="text-3xl font-black text-blue-600" id="kpiClickRate">0%</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- LEFT: Configuration & Settings (4/12) -->
+      <div class="lg:col-span-4 flex flex-col gap-6">
+        <!-- Step 1: Campaign Identity -->
+        <div class="ui-card">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-8 h-8 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600 border border-blue-100">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3 class="text-xs font-black uppercase tracking-[0.2em] text-slate-900">1. Campaign Identity</h3>
+          </div>
+          <div class="space-y-4">
+            <div class="space-y-1.5">
+              <label class="field-label ml-1">Campaign Name <span class="text-error">*</span></label>
+              <input type="text" id="campaignName" placeholder="e.g. Q4 Real Estate Outreach" class="glass-input">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Connection Settings (Collapsible) -->
+        <div class="ui-card">
+          <details class="group/details" open>
+            <summary class="flex items-center justify-between cursor-pointer list-none">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary border border-secondary/20">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <h3 class="text-xs font-black uppercase tracking-[0.2em] text-main">2. SMTP Configuration</h3>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="text-muted group-open/details:rotate-180 transition-transform"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            
+            <div class="mt-6 space-y-4">
+              <div id="standardSmtpBlock" class="space-y-4">
+                <div class="grid grid-cols-1 gap-4">
+                  <div class="space-y-1.5">
+                    <label class="field-label ml-1">SMTP Host</label>
+                    <input type="text" id="smtpHost" placeholder="smtp.gmail.com" class="glass-input">
+                  </div>
+                  <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                      <label class="field-label ml-1">Port</label>
+                      <input type="number" id="smtpPort" value="587" class="glass-input">
+                    </div>
+                    <div class="space-y-1.5">
+                      <label class="field-label ml-1">Encryption</label>
+                      <select class="glass-input"><option>STARTTLS</option><option>SSL/TLS</option></select>
+                    </div>
+                  </div>
+                  <div class="space-y-1.5">
+                    <label class="field-label ml-1">Email User</label>
+                    <input type="text" id="smtpUser" placeholder="user@domain.com" class="glass-input">
+                  </div>
+                  <div class="space-y-1.5">
+                    <label class="field-label ml-1">App Password</label>
+                    <input type="password" id="smtpPass" placeholder="••••••••••••••••" class="glass-input">
+                  </div>
+                </div>
+              </div>
+
+              <div id="adminSmtpBlock" style="display: none;" class="p-4 bg-primary/5 rounded-2xl border border-primary/10">
+                <!-- Multi-SMTP content stays here if active -->
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Step 3: Audience Selector -->
+        <div class="ui-card">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-8 h-8 rounded-xl bg-warning/10 flex items-center justify-center text-warning border border-warning/20">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-3-3.87"/><path d="M9 21v-2a4 4 0 0 0-3-3.87"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3 class="text-xs font-black uppercase tracking-[0.2em] text-main">3. Target Audience</h3>
+          </div>
+          
+          <div class="flex p-1 bg-slate-100 rounded-xl mb-6">
+            <button id="tabCsvBtn" onclick="window.switchAudienceTab('csv')" class="flex-1 py-2 text-[10px] font-black uppercase tracking-widest rounded-lg bg-white shadow-sm text-blue-600 transition-all">CSV</button>
+            <button id="tabScraperBtn" onclick="window.switchAudienceTab('scraper')" class="flex-1 py-2 text-[10px] font-black uppercase tracking-widest rounded-lg text-slate-500 hover:text-slate-900 transition-all">Scraper</button>
+          </div>
+
+          <div id="tabCsvPanel">
+            <div class="p-8 border-2 border-dashed border-white/5 rounded-2xl flex flex-col items-center justify-center text-center hover:border-primary/40 transition-all group relative cursor-pointer bg-black/20" id="csvDropZone">
+              <input type="file" id="audienceFile" accept=".csv,.txt" class="absolute inset-0 opacity-0 cursor-pointer z-10">
+              <button id="btnBrowseFile" class="hidden"></button>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-muted mb-2 group-hover:text-primary transition-colors"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span class="text-[10px] font-black text-muted uppercase tracking-widest">Upload Matrix</span>
+            </div>
+          </div>
+          
+          <div id="tabScraperPanel" style="display:none;" class="space-y-3">
+             <select id="scraperCampaignSelect" class="glass-input text-xs"></select>
+             <div id="scraperJobsList" class="max-h-40 overflow-y-auto custom-scrollbar p-2 bg-black/40 rounded-xl border border-white/5 space-y-1"></div>
+          </div>
+
+          <div id="audiencePreview" class="mt-4 pt-4 border-t border-white/5" style="display:none;">
+            <div class="flex items-center justify-between">
+              <div class="flex items-baseline gap-1">
+                <span id="parsedCount" class="text-xl font-black text-primary">0</span>
+                <span class="text-[9px] font-black text-muted uppercase tracking-widest">Leads Loaded</span>
+              </div>
+              <button id="btnClearAudience" class="text-error/60 hover:text-error transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 6h18m-2 0v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: The Creative Hub (8/12) -->
+      <div class="lg:col-span-8 flex flex-col gap-6">
+        <div class="ui-card p-0 overflow-hidden">
+          <div class="px-8 py-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+            <div class="flex items-center gap-3">
+              <div class="w-1.5 h-6 bg-blue-600 rounded-full"></div>
+              <h2 class="text-xs font-black uppercase tracking-[0.3em] text-slate-900">Content Creative Hub</h2>
+            </div>
+            <div id="savedSequencesContainer" class="flex items-center gap-2">
+              <select id="savedSequenceSelect" class="glass-input py-2 px-4 text-[10px] font-black uppercase tracking-widest bg-black/40">
+                <option value="new">Custom Outreach</option>
+              </select>
+              <button id="btnSaveSequence" class="p-2.5 bg-primary/10 border border-primary/20 rounded-xl text-primary hover:bg-primary transition-all"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg></button>
+            </div>
+          </div>
+
+          <div class="p-8 space-y-8">
+            <!-- Mode Toggle -->
+            <div class="flex items-center gap-4">
+              <button id="modeDirectBtn" class="flex-1 flex items-center justify-center gap-3 p-4 rounded-2xl border-2 border-primary bg-primary/10 text-main transition-all group/btn">
+                <div class="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></div>
+                <span class="text-xs font-black uppercase tracking-widest">Single Send</span>
+              </button>
+              <button id="modeSequenceBtn" class="flex-1 flex items-center justify-center gap-3 p-4 rounded-2xl border-2 border-white/5 bg-black/20 text-muted transition-all group/btn hover:border-white/10">
+                <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4m0 12v4m-7.07-16.07 2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4m-16.07 7.07 2.83-2.83m8.48-8.48 2.83-2.83"/></svg></div>
+                <span class="text-xs font-black uppercase tracking-widest">Smart Sequence</span>
+              </button>
+            </div>
+
+            <!-- Visual Flow Indicator (Smart Sequence Only) -->
+            <div id="visualSequenceFlow" style="display:none;" class="p-6 bg-slate-50 rounded-3xl border border-slate-100 flex items-center justify-center gap-8 relative">
+                <div class="flex flex-col items-center gap-2">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-600 flex items-center justify-center text-white shadow-md"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z"/></svg></div>
+                    <span class="text-[9px] font-black uppercase text-blue-600">Initial Send</span>
+                </div>
+                <svg width="40" height="2" class="text-slate-200"><line x1="0" y1="1" x2="40" y2="1" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/></svg>
+                <div class="flex flex-col items-center gap-2 opacity-50">
+                    <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-slate-400 border border-slate-200 shadow-sm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg></div>
+                    <span class="text-[9px] font-black uppercase text-slate-500">Wait Period</span>
+                </div>
+                <svg width="40" height="2" class="text-slate-200"><line x1="0" y1="1" x2="40" y2="1" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/></svg>
+                <div class="flex flex-col items-center gap-2 opacity-50">
+                    <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-slate-400 border border-slate-200 shadow-sm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                    <span class="text-[9px] font-black uppercase text-slate-500">Follow-up</span>
+                </div>
+            </div>
+
+            <!-- Email Template Selection -->
+            <div class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                         <div class="w-2 h-2 rounded-full bg-secondary animate-pulse"></div>
+                         <h3 class="text-[10px] font-black uppercase tracking-widest text-muted">Intelligent Template Engine</h3>
+                    </div>
+                    <div class="flex gap-2">
+                        <select id="autoMailTemplateSelect" class="glass-input py-2 px-4 text-[10px] font-black uppercase tracking-widest bg-black/40 border-none">
+                            <option value="new">+ New Draft</option>
+                        </select>
+                        <button id="btnDeleteTemplate" style="display:none;" class="p-2 text-error hover:bg-error/10 rounded-lg transition-colors"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <label class="block space-y-2">
+                      <span class="text-[10px] font-black uppercase tracking-widest text-muted/60 ml-1">Draft Label</span>
+                      <input type="text" id="autoMailTemplateName" placeholder="e.g. Initial Outreach V1" class="glass-input">
+                    </label>
+                    <label class="block space-y-2">
+                      <span class="text-[10px] font-black uppercase tracking-widest text-muted/60 ml-1">Sender Mask</span>
+                      <input type="text" id="autoMailSenderName" placeholder="e.g. Alex @ LeadHunter" class="glass-input">
+                    </label>
+                </div>
+
+                <label class="block space-y-2">
+                  <span class="text-[10px] font-black uppercase tracking-widest text-muted/60 ml-1">Subject Line</span>
+                  <input type="text" id="autoMailSubject" placeholder="Enter high-converting subject line..." class="glass-input">
+                </label>
+
+                <label class="block space-y-2">
+                  <div class="flex justify-between items-center px-1">
+                    <span class="text-[10px] font-black uppercase tracking-widest text-muted/60">Message Narrative</span>
+                    <span class="text-[9px] font-black text-secondary tracking-widest">HTML SUPPORTED</span>
+                  </div>
+                  <textarea id="autoMailHtml" rows="12" placeholder="Start typing your elite outreach..." class="glass-input font-mono text-[11px] leading-relaxed"></textarea>
+                </label>
+
+                <div class="flex justify-end pt-4">
+                  <button id="btnSaveAutoMailTemplate" class="btn btn-primary px-6 py-2.5 text-[10px] tracking-[0.2em] shadow-neon">Save Draft Intelligence</button>
+                </div>
+            </div>
+
+            <!-- Sequence Management -->
+            <div id="sequenceBlock" style="display:none;" class="space-y-6 pt-8 border-t border-white/5">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-[10px] font-black uppercase tracking-widest text-muted">Automation Timeline</h3>
+                    <button id="btnAddSequenceStep" class="text-[10px] font-black text-secondary uppercase tracking-widest hover:text-primary transition-all">+ Add Follow-up Phase</button>
+                </div>
+                <div id="sequenceContainer" class="space-y-6"></div>
+            </div>
+          </div>
+          
+          <div id="senderErrorBox" class="mx-8 mb-8 p-4 bg-error/10 border border-error/20 text-error rounded-2xl text-[11px] font-bold italic" style="display:none;"></div>
+
+          <!-- LAUNCH BAR -->
+          <div class="p-8 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+             <div class="flex flex-col">
+                <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">Global Status</span>
+                <div class="flex items-center gap-2 mt-1">
+                    <div class="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.5)]"></div>
+                    <span class="text-xs font-black text-slate-900 uppercase">Ready for Deployment</span>
+                </div>
+             </div>
+             <button id="btnLaunchCampaign" class="btn btn-primary px-12 py-5 text-sm tracking-[0.3em] font-black shadow-lg disabled:opacity-30 disabled:grayscale transition-all" disabled>
+                INITIALIZE COMMAND
+             </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Campaign History Section -->
+    <div class="ui-card mt-8">
+      <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h2 class="text-lg font-bold">Campaign History</h2>
+        </div>
+        <button id="btnRefreshHistory" class="text-xs font-bold text-primary hover:underline flex items-center gap-2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Refresh
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Campaign Name</th>
+              <th>Status</th>
+              <th class="text-center">Sent</th>
+              <th class="text-center">Delivered</th>
+              <th class="text-center">Bounced</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody">
+            <tr><td colspan="7" class="text-center py-10 text-muted">Loading history...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div>
+
+<!-- ========== PROFILE MODAL ========== -->
+<div id="profileModal" class="modal-backdrop">
+  <div class="ui-card w-full max-w-md p-0 overflow-hidden animate-fadeIn border-slate-200 shadow-2xl bg-white">
+    <!-- Modal Header -->
+    <div class="p-8 pb-6 flex items-center justify-between relative overflow-hidden bg-slate-50">
+      <div class="flex items-center gap-5 relative z-10">
+        <div class="w-16 h-16 rounded-2xl bg-blue-600 p-1 shadow-lg">
+            <div class="w-full h-full rounded-xl bg-white flex items-center justify-center font-black text-2xl text-blue-600" id="userInitial">?</div>
+        </div>
+        <div>
+          <div class="text-xl font-black text-slate-900 tracking-tight" id="profileName">Loading...</div>
+          <div class="text-[11px] font-bold text-slate-500 uppercase tracking-widest mt-1 opacity-70" id="profileEmail">...</div>
+        </div>
+      </div>
+      <button id="closeProfileBtn" class="p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-200 rounded-xl transition-all relative z-10">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></button>
+    </div>
+
+    <!-- Usage Grid -->
+    <div class="grid grid-cols-2 gap-4 p-8 pt-0">
+      <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-1">
+        <span class="text-[9px] font-black uppercase tracking-widest text-slate-400">Account Tier</span>
+        <span id="profilePlan" class="text-sm font-black text-blue-600">–</span>
+      </div>
+      <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-1">
+        <span class="text-[9px] font-black uppercase tracking-widest text-slate-400">Profile Status</span>
+        <span id="profileStatus" class="text-sm font-black text-blue-600 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span> ACTIVE</span>
+      </div>
+      <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-1">
+        <span class="text-[9px] font-black uppercase tracking-widest text-slate-400">Daily Volume</span>
+        <span id="profileDailyUsage" class="text-sm font-black text-slate-900 tracking-tight">–</span>
+      </div>
+      <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex flex-col gap-1">
+        <span class="text-[9px] font-black uppercase tracking-widest text-slate-400">Monthly Cap</span>
+        <span id="profileMonthlyUsage" class="text-sm font-black text-slate-900 tracking-tight">–</span>
+      </div>
+    </div>
+
+    <div class="mx-8 border-t border-slate-100"></div>
+
+    <!-- Security Section -->
+    <div class="p-8">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h4 class="text-xs font-black uppercase tracking-widest text-slate-900">Security Settings</h4>
+      </div>
+      
+      <form id="changePasswordForm" class="space-y-4">
+        <div class="relative group">
+          <input type="password" id="currentPassword" class="py-4 pl-5 pr-12 text-xs font-bold bg-slate-50 border-slate-200 group-hover:border-slate-300 transition-all" placeholder="Current Authentication Password" required>
+          <button type="button" onclick="togglePwdVisibility('currentPassword','eyeOffCur','eyeOnCur')" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-900">
+            <svg id="eyeOnCur" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg id="eyeOffCur" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+        <div class="relative group">
+          <input type="password" id="newPassword" class="py-4 pl-5 pr-12 text-xs font-bold bg-slate-50 border-slate-200 group-hover:border-slate-300 transition-all" placeholder="New Access Password" required minlength="6">
+          <button type="button" onclick="togglePwdVisibility('newPassword','eyeOffNew','eyeOnNew')" class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-900">
+            <svg id="eyeOnNew" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg id="eyeOffNew" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+        <div id="passwordMessage" class="hidden p-4 rounded-xl text-[10px] font-black uppercase tracking-widest text-center"></div>
+        <button type="submit" id="pwdSubmitBtn" class="btn btn-primary w-full py-4 text-[10px] font-black uppercase tracking-[0.2em] shadow-xl">Update Password Credentials</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<script>
+  function togglePwdVisibility(inputId, eyeOffId, eyeOnId) {
+    const inp = document.getElementById(inputId);
+    const on = document.getElementById(eyeOnId);
+    const off = document.getElementById(eyeOffId);
+    if (inp.type === 'password') {
+      inp.type = 'text';
+      on.style.display = 'none';
+      off.style.display = 'block';
+    } else {
+      inp.type = 'password';
+      on.style.display = 'block';
+      off.style.display = 'none';
+    }
+  }
+
+  // Profile modal open/close
+  const profileModal = document.getElementById('profileModal');
+  const openProfileBtn = document.getElementById('openProfileBtn');
+  const closeProfileBtn = document.getElementById('closeProfileBtn');
+
+  function openProfile() {
+    profileModal.style.display = 'flex';
+  }
+  function closeProfile() {
+    profileModal.style.display = 'none';
+    document.getElementById('changePasswordForm').reset();
+    const msgEl = document.getElementById('passwordMessage');
+    msgEl.style.display = 'none';
+    msgEl.textContent = '';
+  }
+
+  if (openProfileBtn) openProfileBtn.addEventListener('click', openProfile);
+  if (closeProfileBtn) closeProfileBtn.addEventListener('click', closeProfile);
+  if (profileModal) profileModal.addEventListener('click', (e) => { if (e.target === profileModal) closeProfile(); });
+
+  // Expose a function so app.js can populate the profile data
+  window.populateProfileModal = function (user) {
+    document.getElementById('profileName').textContent = user.username || '–';
+    document.getElementById('profileEmail').textContent = user.email || 'No email on record';
+
+    const isTrialing = user.trialEndsAt && new Date(user.trialEndsAt) > new Date();
+    const rawPlan = (user.subscriptionPlan || '').toLowerCase().trim();
+    let planLabel = user.subscriptionPlan || '–';
+    if (isTrialing) {
+      const days = Math.ceil((new Date(user.trialEndsAt) - new Date()) / 86400000);
+      planLabel = `Free Trial · ${days}d left`;
+      document.getElementById('profilePlan').style.color = '#3b82f6';
+    } else if (rawPlan === 'premium') {
+      document.getElementById('profilePlan').style.color = '#10b981';
+    } else {
+      document.getElementById('profilePlan').style.color = '#6366f1';
+    }
+    document.getElementById('profilePlan').textContent = planLabel.charAt(0).toUpperCase() + planLabel.slice(1);
+
+    const dailyLimit = rawPlan === 'premium' ? 6000 : (rawPlan === 'advance' ? 1000 : (rawPlan === 'basic' ? 300 : 100));
+    const monthlyLimit = rawPlan === 'premium' ? 180000 : (rawPlan === 'advance' ? 30000 : (rawPlan === 'basic' ? 9000 : 3000));
+    const d = user.usage?.dailyCount ?? 0;
+    const m = user.usage?.monthlyCount ?? 0;
+    document.getElementById('profileDailyUsage').textContent = `${d} / ${dailyLimit}`;
+    document.getElementById('profileMonthlyUsage').textContent = `${m} / ${monthlyLimit}`;
+  };
+
+  // Change Password form handler
+  const changePasswordForm = document.getElementById('changePasswordForm');
+  const msgEl = document.getElementById('passwordMessage');
+
+  if (changePasswordForm) {
+    changePasswordForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const currentPassword = document.getElementById('currentPassword').value;
+      const newPassword = document.getElementById('newPassword').value;
+      const btn = document.getElementById('pwdSubmitBtn');
+
+      msgEl.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Updating…';
+
+      try {
+        const res = await fetch('/api/auth/password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ currentPassword, newPassword })
+        });
+        const data = await res.json();
+
+        msgEl.style.display = 'block';
+        if (res.ok) {
+          msgEl.textContent = '✓ Password updated successfully!';
+          msgEl.style.cssText = 'display:block; font-size:12px; font-weight:600; padding:10px 12px; border-radius:8px; background:#ecfdf5; border:1px solid #6ee7b7; color:#065f46;';
+          changePasswordForm.reset();
+        } else {
+          msgEl.textContent = data.error || 'Failed to update password.';
+          msgEl.style.cssText = 'display:block; font-size:12px; font-weight:600; padding:10px 12px; border-radius:8px; background:#fef2f2; border:1px solid #fca5a5; color:#991b1b;';
+        }
+      } catch {
+        msgEl.textContent = 'Network error. Please try again.';
+        msgEl.style.cssText = 'display:block; font-size:12px; font-weight:600; padding:10px 12px; border-radius:8px; background:#fef2f2; border:1px solid #fca5a5; color:#991b1b;';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Update Password';
+      }
+    });
+  }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script type="module" src="app.js"></script>
+<script type="module" src="sender.js"></script>
+

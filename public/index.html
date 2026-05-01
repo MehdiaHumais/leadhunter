@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadHunter | The Ultimate B2B Outreach System</title>
+  <link rel="icon" type="image/x-icon" href="/vite.ico">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=neo">
+  <style>
+    body {
+      background-color: #fcf9f6;
+      color: #1e293b;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+
+
+    .text-glow {
+      text-shadow: 0 0 40px rgba(0, 98, 255, 0.2);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Card Stack Performance */
+    .card-stack-wrapper {
+      perspective: 2500px;
+      height: 400px;
+    }
+
+    .antigravity-card {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 2rem;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.1);
+      transition: all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      overflow: hidden;
+      background: #ffffff;
+      object-fit: cover;
+    }
+
+    .card-stack-0 { z-index: 10; transform: rotateX(8deg) translateZ(0); opacity: 1; }
+    .card-stack-1 { z-index: 5; transform: rotateX(8deg) translateZ(-150px) translateY(50px); opacity: 0.4; }
+    .card-stack-2 { z-index: 2; transform: rotateX(8deg) translateZ(-300px) translateY(100px); opacity: 0.15; }
+
+    .card-float-away {
+      transform: rotateX(45deg) translateZ(600px) translateY(-300px) !important;
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+
+    @keyframes pulse-slow {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.05); opacity: 0.8; }
+    }
+    .pulse-glow { animation: pulse-slow 4s ease-in-out infinite; }
+  </style>
+</head>
+
+<body class="selection:bg-blue-600 selection:text-white">
+  <div class="absolute inset-0 pointer-events-none opacity-40">
+    <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-100 blur-[150px]"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-50 blur-[150px]"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 py-4 sm:py-8 transition-all duration-300 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex items-center justify-between bg-white/80 backdrop-blur-3xl border border-slate-200 rounded-2xl sm:rounded-3xl px-4 sm:px-8 py-3 sm:py-5 shadow-xl">
+      <div class="flex items-center gap-3 sm:gap-4">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-blue-600 flex items-center justify-center shadow-lg shrink-0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+            <path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z" />
+          </svg>
+        </div>
+        <span class="text-lg sm:text-2xl font-black uppercase tracking-tighter italic flex items-center gap-0.5 text-slate-900">Lead<span class="text-blue-600">Hunter</span></span>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-12 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
+        <a href="#features" class="hover:text-blue-600 transition-colors">Platform</a>
+        <a href="#social-proof" class="hover:text-blue-600 transition-colors">Intelligence</a>
+        <a href="#pricing" class="hover:text-blue-600 transition-colors">Pricing</a>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-6">
+        <a href="/login.html" class="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-slate-500 hover:text-slate-900 transition-colors px-2 sm:px-0">Login</a>
+        <a href="#pricing" class="btn btn-primary py-2.5 sm:py-3.5 px-4 sm:px-8 text-[10px] sm:text-[11px] uppercase font-black tracking-widest shadow-lg">Get Started</a>
+        <button id="mobileMenuToggle" class="lg:hidden p-2 text-slate-500 hover:text-blue-600 transition-colors">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenu" class="fixed inset-0 bg-white/95 backdrop-blur-2xl z-[60] flex flex-col items-center justify-center gap-8 p-10 translate-x-full transition-transform duration-500 lg:hidden">
+      <button id="closeMobileMenu" class="absolute top-10 right-10 p-4 text-slate-400 hover:text-blue-600">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <a href="#features" class="text-3xl font-black uppercase italic tracking-tighter hover:text-blue-600" onclick="toggleMenu()">Platform</a>
+      <a href="#social-proof" class="text-3xl font-black uppercase italic tracking-tighter hover:text-blue-600" onclick="toggleMenu()">Intelligence</a>
+      <a href="#pricing" class="text-3xl font-black uppercase italic tracking-tighter hover:text-blue-600" onclick="toggleMenu()">Pricing</a>
+      <div class="w-full h-px bg-slate-100 my-4"></div>
+      <a href="/login.html" class="text-xl font-black uppercase tracking-widest text-blue-600">Login</a>
+      <a href="/signup.html" class="btn btn-primary w-full py-5 text-xl font-black">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="pt-32 sm:pt-48 pb-24 px-4 sm:px-6 overflow-hidden">
+    <div class="max-w-7xl mx-auto text-center reveal">
+      <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-[8px] sm:text-[9px] font-black uppercase tracking-[0.2em] mb-8 sm:mb-10 shadow-sm">
+        <div class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+        </div>
+        B2B Intelligence Ecosystem 2.0
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter leading-[0.95] sm:leading-[0.85] mb-6 sm:mb-10 uppercase italic text-slate-900">
+        DominatE <br />
+        <span class="text-blue-600 text-glow">The Pipeline</span>
+      </h1>
+
+      <p class="text-sm sm:text-lg md:text-2xl text-slate-500 max-w-3xl mx-auto mb-10 sm:mb-12 font-bold leading-relaxed tracking-tight px-4 sm:px-0">
+        Harvest high-intent leads with surgical precision. Our autonomous engine scrapes, 
+        verifies, and dispatches enterprise-grade outreach at scale.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-16 sm:mb-24">
+        <a href="/signup.html" class="btn btn-primary w-full sm:w-auto py-4 sm:py-5 px-12 text-base sm:text-lg font-black shadow-lg hover:scale-105 transition-all">
+          Start 3-Day Free Trial
+        </a>
+        <a href="/Lead Hunter _1_1.0.apk" download class="flex items-center justify-center gap-4 w-full sm:w-auto px-10 py-4 sm:py-5 bg-white border border-slate-200 rounded-2xl font-black text-base sm:text-lg hover:bg-slate-50 transition-all group shadow-sm">
+          Download APK Node
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="text-blue-600 group-hover:translate-y-1 transition-transform">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" x2="12" y1="15" y2="3" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="relative max-w-5xl mx-auto reveal mt-12 sm:mt-24 px-4">
+        <div class="card-stack-wrapper h-[250px] sm:h-[400px]">
+          <div id="card-stack" class="relative w-full h-full">
+            <img src="https://i.ibb.co/Q79FtBMp/1.png" class="antigravity-card card-stack-0" alt="Scraper Hub">
+            <img src="https://i.ibb.co/ymxW9hzP/2.png" class="antigravity-card card-stack-1" alt="Outreach Intelligence">
+            <img src="https://i.ibb.co/LXBv4Nw8/3.png" class="antigravity-card card-stack-2" alt="Lead Analytics">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section id="features" class="py-32 px-6 relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-24 reveal">
+        <h2 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tighter uppercase mb-6 italic text-slate-900">Omni-Channel</h2>
+        <p class="text-slate-500 text-lg md:text-xl max-w-2xl mx-auto font-bold uppercase tracking-widest">Autonomous Pipeline Infrastructure</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="ui-card p-10 group hover:border-blue-600/40 transition-all reveal rounded-[32px] bg-white shadow-sm border-slate-100">
+          <div class="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 mb-8 group-hover:bg-blue-600 group-hover:text-white transition-all shadow-md">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-black mb-4 uppercase italic text-slate-900">Extraction</h3>
+          <p class="text-slate-500 text-base leading-relaxed font-bold">Deep-scan Google Maps and social directories for niche-verified B2B targets.</p>
+        </div>
+
+        <div class="ui-card p-10 group hover:border-blue-600/40 transition-all reveal rounded-[32px] bg-white shadow-sm border-slate-100">
+          <div class="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 mb-8 group-hover:bg-blue-600 group-hover:text-white transition-all shadow-md">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-black mb-4 uppercase italic text-slate-900">Validation</h3>
+          <p class="text-slate-500 text-base leading-relaxed font-bold">Real-time SMTP validation ensures 0% bounce rate on all harvested intelligence.</p>
+        </div>
+
+        <div class="ui-card p-10 group hover:border-blue-600/40 transition-all reveal rounded-[32px] bg-white shadow-sm border-slate-100">
+          <div class="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-600 mb-8 group-hover:bg-blue-600 group-hover:text-white transition-all shadow-md">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-black mb-4 uppercase italic text-slate-900">Dispatch</h3>
+          <p class="text-slate-500 text-base leading-relaxed font-bold">Smart-rotate unlimited SMTP nodes to dominate the inbox with precision.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Access Tiers -->
+  <section id="pricing" class="py-32 px-6 bg-slate-50/50 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto reveal px-4">
+      <div class="text-center mb-24">
+        <h2 class="text-5xl sm:text-7xl md:text-8xl font-black tracking-tighter uppercase mb-8 italic text-slate-900">Tier Access</h2>
+        <p class="text-xl text-blue-600 font-black uppercase tracking-[0.4em]">Choose Your Vector</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <div class="ui-card p-12 md:p-16 bg-white border-slate-100 relative group hover:border-blue-600/30 transition-all rounded-[40px] shadow-sm">
+          <div class="mb-10">
+            <h3 class="text-[10px] font-black text-blue-600 uppercase tracking-[0.3em] mb-4">Advanced Mode</h3>
+            <div class="text-6xl md:text-8xl font-black italic tracking-tighter text-slate-900">£79<span class="text-xl text-slate-400 not-italic ml-4 uppercase">/mo</span></div>
+          </div>
+          <ul class="space-y-6 mb-12 font-black text-slate-900 uppercase tracking-widest text-[10px]">
+            <li class="flex items-center gap-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0062ff" stroke-width="4"><polyline points="20 6 9 17 4 12"/></svg> Pro Sender Suite</li>
+            <li class="flex items-center gap-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0062ff" stroke-width="4"><polyline points="20 6 9 17 4 12"/></svg> Multi-Channel Operation</li>
+            <li class="flex items-center gap-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0062ff" stroke-width="4"><polyline points="20 6 9 17 4 12"/></svg> Global Scheduling</li>
+          </ul>
+          <a href="/signup.html?plan=advance" class="btn btn-primary w-full py-6 text-lg font-black uppercase tracking-[0.2em] rounded-2xl shadow-lg">Get Advanced</a>
+        </div>
+
+        <div class="ui-card p-12 md:p-16 bg-blue-600 border-none relative overflow-hidden group hover:scale-[1.03] transition-all shadow-xl rounded-[40px]">
+          <div class="absolute -right-20 -top-20 w-64 h-64 bg-white/20 rounded-full blur-[100px]"></div>
+          <div class="mb-10 relative z-10">
+            <h3 class="text-[10px] font-black text-white uppercase tracking-[0.3em] mb-4 opacity-70">The Full Stack</h3>
+            <div class="text-6xl md:text-8xl font-black italic tracking-tighter text-white">£449<span class="text-xl text-white/50 not-italic ml-4 uppercase">/mo</span></div>
+          </div>
+          <ul class="space-y-6 mb-12 font-black text-white uppercase tracking-widest text-[10px] relative z-10">
+            <li class="flex items-center gap-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="4"><polyline points="20 6 9 17 4 12"/></svg> Unlimited Intelligence</li>
+            <li class="flex items-center gap-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="4"><polyline points="20 6 9 17 4 12"/></svg> Infinite Campaigns</li>
+            <li class="flex items-center gap-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="4"><polyline points="20 6 9 17 4 12"/></svg> Enterprise Multi-SMTP</li>
+            <li class="flex items-center gap-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="4"><polyline points="20 6 9 17 4 12"/></svg> Priority Scraping Node</li>
+          </ul>
+          <a href="/signup.html?plan=premium" class="w-full py-6 px-8 text-center bg-white text-blue-600 rounded-2xl font-black text-lg uppercase tracking-[0.2em] hover:bg-slate-100 transition-all block relative z-10 shadow-lg">Get Premium</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Hub -->
+  <section class="py-48 px-6 text-center relative overflow-hidden">
+    <div class="absolute inset-0 bg-blue-600/5 blur-[120px] rounded-full scale-150 opacity-30"></div>
+    <div class="max-w-6xl mx-auto reveal relative z-10">
+      <h2 class="text-5xl sm:text-7xl md:text-9xl font-black tracking-tighter uppercase mb-10 italic text-slate-900">Ready To <span class="text-blue-600 text-glow">HUNT?</span></h2>
+      <p class="text-xl md:text-3xl text-slate-500 mb-16 font-bold uppercase tracking-tight">Synchronize Your Outreach. Scale Your Influence.</p>
+      <a href="#pricing" class="btn btn-primary py-6 px-16 text-xl font-black shadow-lg tracking-[0.3em] uppercase">Start Your Hunt</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-32 px-6 border-t border-slate-100 bg-white">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-16">
+      <div class="flex items-center gap-5">
+        <div class="w-12 h-12 rounded-2xl bg-blue-600 flex items-center justify-center shadow-lg">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+            <path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z" />
+          </svg>
+        </div>
+        <span class="text-3xl font-black uppercase italic tracking-tighter text-slate-900">LeadHunter</span>
+      </div>
+      <div class="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 text-center md:text-right">
+        &copy; 2026 LeadHunter Global Intelligence. All rights reserved. <br/>
+        <span class="opacity-30 mt-2 block italic">Standard B2B Extraction Protocols Active.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+        const menu = document.getElementById('mobileMenu');
+        menu.classList.toggle('translate-x-full');
+    }
+
+    document.getElementById('mobileMenuToggle')?.addEventListener('click', toggleMenu);
+    document.getElementById('closeMobileMenu')?.addEventListener('click', toggleMenu);
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Navbar scroll effect
+      window.addEventListener('scroll', () => {
+          const nav = document.getElementById('navbar');
+          if (window.scrollY > 20) {
+              nav.classList.add('py-2');
+              nav.classList.remove('py-4', 'sm:py-8');
+          } else {
+              nav.classList.remove('py-2');
+              nav.classList.add('py-4', 'sm:py-8');
+          }
+      });
+
+      // Intersection Observer for Reveal
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('active');
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      // Card Stack Animation
+      const cards = Array.from(document.querySelectorAll('.antigravity-card'));
+      let currentIdx = 0;
+
+      if (cards.length > 0) {
+        setInterval(() => {
+          const topCard = cards[currentIdx];
+          topCard.classList.add('card-float-away');
+
+          setTimeout(() => {
+            topCard.classList.remove('card-float-away');
+            currentIdx = (currentIdx + 1) % cards.length;
+
+            cards.forEach((card, i) => {
+              const pos = (i - currentIdx + cards.length) % cards.length;
+              card.classList.remove('card-stack-0', 'card-stack-1', 'card-stack-2');
+              card.classList.add(`card-stack-${pos}`);
+            });
+          }, 1200);
+        }, 5000);
+      }
+    });
+  </script>
+</body>
+
+</html>
